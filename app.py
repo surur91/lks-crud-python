@@ -42,5 +42,27 @@ def delete(id):
     db.commit()
     return redirect('/')
 
+@app.route('/edit/<int:id>')
+def edit(id):
+    cursor = db.cursor()
+    cursor.execute("SELECT * FROM siswa WHERE id=%s", (id,))
+    data = cursor.fetchone()
+    return render_template("edit.html", siswa=data)
+
+@app.route('/update', methods=['POST'])
+def update():
+    id = request.form['id']
+    nama = request.form['nama']
+    jurusan = request.form['jurusan']
+    email = request.form['email']
+
+    cursor = db.cursor()
+    cursor.execute(
+        "UPDATE siswa SET nama=%s, jurusan=%s, email=%s WHERE id=%s",
+        (nama, jurusan, email, id)
+    )
+    db.commit()
+    return redirect('/')
+
 if __name__ == "__main__":
     app.run(debug=True)

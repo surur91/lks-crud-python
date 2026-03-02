@@ -1,0 +1,14 @@
+<h2>Edit Data Siswa</h2>
+
+<form action="/update" method="POST">
+  <input type="hidden" name="id" value="{{ siswa[0] }}" />
+
+  <input name="nama" value="{{ siswa[1] }}" required />
+  <input name="jurusan" value="{{ siswa[2] }}" required />
+  <input name="email" value="{{ siswa[3] }}" required />
+
+  <button type="submit">Update</button>
+</form>
+
+<br />
+<a href="/">Kembali</a>
