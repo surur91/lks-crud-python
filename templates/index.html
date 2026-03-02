@@ -1,0 +1,32 @@
+<h2>Data Siswa</h2>
+
+<form action="/insert" method="POST">
+  <input name="nama" placeholder="Nama" required />
+  <input name="jurusan" placeholder="Jurusan" required />
+  <input name="email" placeholder="Email" required />
+  <button type="submit">Tambah</button>
+</form>
+
+<hr />
+
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>Nama</th>
+    <th>Jurusan</th>
+    <th>Email</th>
+    <th>Aksi</th>
+  </tr>
+
+  {% for row in siswa %}
+  <tr>
+    <td>{{ row[0] }}</td>
+    <td>{{ row[1] }}</td>
+    <td>{{ row[2] }}</td>
+    <td>{{ row[3] }}</td>
+    <td>
+      <a href="/delete/{{ row[0] }}">Hapus</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
